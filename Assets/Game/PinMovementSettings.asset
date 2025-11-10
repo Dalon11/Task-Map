@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3413c822a431b3c44908afba360489ff, type: 3}
   m_Name: PinMovementSettings
   m_EditorClassIdentifier: 
-  longPressSeconds: 0.8
   clampInsideMap: 1
   clampPaddingPx: 0
   snapToGrid: 0

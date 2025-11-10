@@ -38,7 +38,7 @@ public sealed class LongPressDragBehavior : IMoveBehavior
 
         if (!_dragEnabled)
         {
-            if ((Time.unscaledTime - _downTime) < _cfg.longPressSeconds) return false;
+            if ((Time.unscaledTime - _downTime) < _cfg.LongPressSeconds) return false;
             _dragEnabled = true;
         }
 

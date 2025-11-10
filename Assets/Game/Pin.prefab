@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _mapContent: {fileID: 0}
   _view: {fileID: 4208343217018797671}
-  _settings: {fileID: 0}
+  _settings: {fileID: 11400000, guid: 210ae64cf32defd45bf40cb8ed6a7edf, type: 2}
 --- !u!114 &4208343217018797669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,4 +119,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 350a28d5230de654eacb4f215db31bff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hoverSeconds: 0.6
+  _delay: 1
