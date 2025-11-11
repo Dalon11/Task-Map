@@ -32,7 +32,12 @@ public sealed class PinHoverPreview : MonoBehaviour,
     public void OnPointerExit(PointerEventData e)
     {
         _over = false;
-        if (_co != null) { StopCoroutine(_co); _co = null; }
+        if (_co != null) 
+        { 
+            StopCoroutine(_co); 
+            _co = null; 
+        }
+
         PinPreviewService.Instance?.SetOverPin(false); // скроетс€, если не над панелью
         _blocked = false; // разрешим следующую попытку после полного ухода
     }
@@ -41,14 +46,24 @@ public sealed class PinHoverPreview : MonoBehaviour,
     {
         // Ћюбой клик по пину Ч блок ховера
         _blocked = true;
-        if (_co != null) { StopCoroutine(_co); _co = null; }
+        if (_co != null) 
+        { 
+            StopCoroutine(_co);
+            _co = null; 
+        }
+
         PinPreviewService.Instance?.HideImmediate();
     }
 
     public void OnBeginDrag(PointerEventData e)
     {
         _blocked = true;
-        if (_co != null) { StopCoroutine(_co); _co = null; }
+        if (_co != null) 
+        { 
+            StopCoroutine(_co); 
+            _co = null; 
+        }
+
         PinPreviewService.Instance?.HideImmediate();
     }
 
@@ -66,6 +81,7 @@ public sealed class PinHoverPreview : MonoBehaviour,
             // если услови€ сорвались Ч отмен€ем
             if (!_over || _blocked || Input.GetMouseButton(0) || PinController.IsAnyDragging)
                 yield break;
+
             yield return null;
         }
 

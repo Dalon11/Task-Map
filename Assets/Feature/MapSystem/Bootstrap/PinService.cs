@@ -23,7 +23,9 @@ public sealed class PinService : MonoBehaviour
     {
         if (_autoInit && Repository == null)
         {
-            if (_mapPins == null) _mapPins = FindObjectOfType<MapPins>();
+            if (_mapPins == null)
+                _mapPins = FindObjectOfType<MapPins>();
+
             Initialize(new JsonPinRepository(_storageFolder));
         }
     }
@@ -69,7 +71,8 @@ public sealed class PinService : MonoBehaviour
     public bool RemoveAndDestroy(string id)
     {
         bool removed = Repository.Remove(id);
-        if (!removed) return false;
+        if (!removed) 
+            return false;
 
         if (_instances.TryGetValue(id, out GameObject go) && go != null)
         {
@@ -87,22 +90,38 @@ public sealed class PinService : MonoBehaviour
 
     public void OnInstanceDestroyed(string id)
     {
-        if (string.IsNullOrEmpty(id)) return;
+        if (string.IsNullOrEmpty(id)) 
+            return;
+
         _instances.Remove(id);
     }
 
     public void SaveAllNowSync()
     {
-        if (Repository == null) return;
-        if (_saveCo != null) { StopCoroutine(_saveCo); _saveCo = null; }
+        if (Repository == null) 
+            return;
+
+        if (_saveCo != null) 
+        {
+            StopCoroutine(_saveCo);
+            _saveCo = null;
+        }
+
         _saveQueued = false;
         Repository.SaveAllSync();
     }
 
     public void SaveAllNowAsync()
     {
-        if (Repository == null) return;
-        if (_saveCo != null) { StopCoroutine(_saveCo); _saveCo = null; }
+        if (Repository == null)
+            return;
+
+        if (_saveCo != null) 
+        { 
+            StopCoroutine(_saveCo);
+            _saveCo = null; 
+        }
+
         _saveQueued = false;
         StartCoroutine(SaveNowAsyncCo());
     }
@@ -113,7 +132,9 @@ public sealed class PinService : MonoBehaviour
     public void ClearAllAndDeleteFiles()
     {
         foreach (KeyValuePair<string, GameObject> kv in _instances)
-            if (kv.Value != null) Destroy(kv.Value);
+            if (kv.Value != null)
+                Destroy(kv.Value);
+
         _instances.Clear();
 
         if (Repository != null)
@@ -137,7 +158,6 @@ public sealed class PinService : MonoBehaviour
         Debug.Log("[Pins] All saves cleared.");
     }
 
-    // ---------- внутреннее ----------
     private void RegisterInstance(PinModel model, GameObject go)
     {
         _instances[model.Id] = go;
@@ -148,15 +168,18 @@ public sealed class PinService : MonoBehaviour
     private void OnModelChanged(PinModel _)
     {
         // во время перетаскивания не сохраняем каждое смещение
-        if (PinController.IsAnyDragging) return;
+        if (PinController.IsAnyDragging)
+            return;
+
         RequestSave(); // сохранение при изменениях вне драга (редактирование деталей и т.п.)
     }
 
     private void RequestSave()
     {
-        if (_saveQueued) return;
-        _saveQueued = true;
+        if (_saveQueued)
+            return;
 
+        _saveQueued = true;
         if (_saveCo != null) StopCoroutine(_saveCo);
         _saveCo = StartCoroutine(SaveAfterDelay());
     }
@@ -168,13 +191,15 @@ public sealed class PinService : MonoBehaviour
         _saveCo = null;
 
         System.Threading.Tasks.Task t = Repository.SaveAllAsync();
-        while (!t.IsCompleted) yield return null;
+        while (!t.IsCompleted)
+            yield return null;
     }
 
     private IEnumerator SaveNowAsyncCo()
     {
         System.Threading.Tasks.Task t = Repository.SaveAllAsync();
-        while (!t.IsCompleted) yield return null;
+        while (!t.IsCompleted) 
+            yield return null;
     }
 }
 
