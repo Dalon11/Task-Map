@@ -123,28 +123,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &615140116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3413c822a431b3c44908afba360489ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  clampInsideMap: 1
-  clampPaddingPx: 8
-  snapToGrid: 0
-  gridSizePx: 16
-  pressScale: 1.08
-  pressDuration: 0.12
-  pressEase: 6
-  dragStartPunch: 0.06
-  dragStartDuration: 0.1
-  dragStartEase: 9
 --- !u!1 &1875223185
 GameObject:
   m_ObjectHideFlags: 0
@@ -304,26 +282,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1366553773592890840, guid: e0fdd705354848e4c925daecb606e63a, type: 3}
-      propertyPath: _service
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1366553773812829860, guid: e0fdd705354848e4c925daecb606e63a, type: 3}
-      propertyPath: _pinService
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1366553774276167405, guid: e0fdd705354848e4c925daecb606e63a, type: 3}
-      propertyPath: _pinService
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1366553774276167405, guid: e0fdd705354848e4c925daecb606e63a, type: 3}
-      propertyPath: _movementSettings
-      value: 
-      objectReference: {fileID: 615140116}
-    - target: {fileID: 1366553774436305766, guid: e0fdd705354848e4c925daecb606e63a, type: 3}
-      propertyPath: _service
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 1366553774752531282, guid: e0fdd705354848e4c925daecb606e63a, type: 3}
       propertyPath: m_Pivot.x
       value: 0

@@ -1,26 +1,15 @@
 using UnityEngine;
-using UnityEngine.UI;
 
-public sealed class PinClearSavesButton : MonoBehaviour
+public class PinClearSavesButton : BaseButton
 {
     [SerializeField] private PinService _service;
-    [SerializeField] private Button _button;
 
-    private void Awake()
+    protected override void Awake()
     {
-        if (_button == null) 
-            _button = GetComponent<Button>();
-        if (_service == null) 
-            _service = FindObjectOfType<PinService>();
-        if (_button != null)
-            _button.onClick.AddListener(OnClick);
-    }
-
-    private void OnClick()
-    {
+        base.Awake();
         if (_service == null)
-            return;
-
-        _service.ClearAllAndDeleteFiles();
+            _service = FindObjectOfType<PinService>();
     }
+
+    protected override void OnClick() => _service.ClearAllAndDeleteFiles();
 }

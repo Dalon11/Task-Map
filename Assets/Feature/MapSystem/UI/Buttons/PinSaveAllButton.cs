@@ -1,34 +1,15 @@
 using UnityEngine;
-using UnityEngine.UI;
 
-public sealed class PinSaveAllButton : MonoBehaviour
+public class PinSaveAllButton : BaseButton
 {
     [SerializeField] private PinService _service;
-    [SerializeField] private Button _button;
-    [SerializeField] private bool _useAsync = true;
-    private void Reset()
+
+    protected override void Awake()
     {
-        _button = GetComponent<Button>();
+        base.Awake();
+        if (_service == null)
+            _service = FindObjectOfType<PinService>();
     }
 
-    private void Awake()
-    { 
-        if (_button==null)
-            _button = GetComponent<Button>(); 
-
-        if (_button!=null) 
-            _button.onClick.AddListener(OnClick);
-    }
-
-    private void OnClick()
-    {
-        if (_service==null)
-            return;
-
-        if (_useAsync) 
-            _service.SaveAllNowAsync(); 
-
-        else
-            _service.SaveAllNowSync();
-    }
+    protected override void OnClick() => _service.SaveAllNowAsync();
 }

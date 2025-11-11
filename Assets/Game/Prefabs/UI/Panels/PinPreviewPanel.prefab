@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 3462431767002711315}
   - component: {fileID: 7055721039871607181}
   m_Layer: 0
-  m_Name: Bg
+  m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -340,8 +340,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cf11f5bfc8f13e4f8065cc86d4280bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cg: {fileID: 8596787518825240232}
-  _rt: {fileID: 5107964859587656982}
+  _canvasGroup: {fileID: 8596787518825240232}
+  _transform: {fileID: 5107964859587656982}
   _title: {fileID: 2577618555055634386}
   _snippet: {fileID: 0}
   _thumbnail: {fileID: 7167500895501882024}

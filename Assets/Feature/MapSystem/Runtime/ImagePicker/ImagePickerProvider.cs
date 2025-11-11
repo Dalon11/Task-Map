@@ -4,20 +4,20 @@ using UnityEditor;
 using System.Threading.Tasks;
 #endif
 
-public sealed class ImagePickerProvider : MonoBehaviour
+public class ImagePickerProvider : MonoBehaviour
 {
     private IImagePicker _picker;
     private void Awake()
     {
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         _picker = new EditorOnlyPicker();
-        #else
+#else
         _picker = new StandaloneImagePicker();
-        #endif
+#endif
     }
     public System.Threading.Tasks.Task<string> PickAsync() => _picker.PickImagePathAsync();
 
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     private sealed class EditorOnlyPicker : IImagePicker
     {
         public Task<string> PickImagePathAsync()
@@ -26,5 +26,5 @@ public sealed class ImagePickerProvider : MonoBehaviour
             return Task.FromResult(string.IsNullOrEmpty(p) ? null : p);
         }
     }
-    #endif
+#endif
 }

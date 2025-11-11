@@ -82,10 +82,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mapContent: {fileID: 8194102014842749910}
-  _zoomSpeed: 0.5
-  _minZoom: 1
-  _maxZoom: 5
-  _zoomAnim: 0.25
+  _settings: {fileID: 11400000, guid: b84048e3c4b59b5479a9434103713406, type: 2}
 --- !u!1 &8194102014842749912
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,7 +94,7 @@ GameObject:
   - component: {fileID: 8194102014842749910}
   - component: {fileID: 8194102014842749908}
   - component: {fileID: 8194102014842749911}
-  - component: {fileID: 8194102014842749913}
+  - component: {fileID: 7692940503831047800}
   m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
@@ -163,7 +160,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8194102014842749913
+--- !u!114 &7692940503831047800
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,7 +175,7 @@ MonoBehaviour:
   _mapContent: {fileID: 8194102014842749910}
   _pinsParent: {fileID: 8194102014842749910}
   _pinPrefab: {fileID: 4208343217018797665, guid: 20e3bf2e96725344689b910b2bafe4e1, type: 3}
-  _movementSettings: {fileID: 0}
+  _movementSettings: {fileID: 11400000, guid: 210ae64cf32defd45bf40cb8ed6a7edf, type: 2}
   _pinService: {fileID: 0}
 --- !u!1 &8194102015559306025
 GameObject:

@@ -2,38 +2,41 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public sealed class MapView : MonoBehaviour, IScrollHandler
+public class MapView : MonoBehaviour, IScrollHandler
 {
     [SerializeField] private RectTransform _mapContent;
-    [SerializeField] private float _zoomSpeed = 0.5f;
-    [SerializeField] private float _minZoom = 1f;
-    [SerializeField] private float _maxZoom = 5f;
-    [SerializeField] private float _zoomAnim = 0.25f;
+    [SerializeField] private MapViewSettings _settings;
 
-    private Tween _zoomTween;
+    private Camera _camera;
+    private Tween _tween;
+
+    private void Start() => _camera = RectCoordConverter.ResolveCanvasCamera(_mapContent);
+
     private void OnDestroy()
     {
-        if (_zoomTween!=null) _zoomTween.Kill(); 
+        if (_tween != null)
+            _tween.Kill();
     }
 
     public void OnScroll(PointerEventData e)
     {
-        float dy = e.scrollDelta.y;
-        if (Mathf.Abs(dy) < 0.001f) 
+        float deltaY = e.scrollDelta.y;
+        if (Mathf.Abs(deltaY) < 0.001f)
             return;
 
         float current = _mapContent.localScale.x;
-        float target  = Mathf.Clamp(current + dy * _zoomSpeed, _minZoom, _maxZoom);
+        float target = Mathf.Clamp(current + deltaY * _settings.ZoomSpeed, _settings.MinZoom, _settings.MaxZoom);
         if (Mathf.Approximately(current, target))
             return;
 
-        Camera cam = RectCoordConverter.ResolveCanvasCamera(_mapContent);
-        if (!RectCoordConverter.ScreenToLocal(_mapContent, e.position, cam, out Vector2 local)) 
+        if (!RectCoordConverter.ScreenToLocal(_mapContent, e.position, _camera, out Vector2 local))
             return;
 
         Vector3 worldBefore = _mapContent.TransformPoint(local);
-        if (_zoomTween != null) _zoomTween.Kill();
-        _zoomTween = _mapContent.DOScale(target, _zoomAnim)
+        if (_tween != null)
+            _tween.Kill();
+
+        _tween = _mapContent.DOScale(target, _settings.ZoomAnim)
             .SetEase(Ease.OutCubic)
             .OnUpdate(() =>
             {
@@ -43,3 +46,4 @@ public sealed class MapView : MonoBehaviour, IScrollHandler
             .SetUpdate(true);
     }
 }
+

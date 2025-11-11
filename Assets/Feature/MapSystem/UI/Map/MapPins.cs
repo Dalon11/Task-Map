@@ -3,59 +3,60 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public sealed class MapPins : MonoBehaviour, IPointerClickHandler
+public class MapPins : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private RectTransform _mapContent;
-    [SerializeField] private RectTransform _pinsParent;
     [SerializeField] private GameObject _pinPrefab;
-    [SerializeField] private PinMovementSettings _movementSettings;
+    [SerializeField] private PinMovementSettings _settings;
     [SerializeField] private PinService _pinService;
+
+    private readonly float _check = 0.05f;
+    private Camera _camera;
 
     private void Awake()
     {
+        _camera = RectCoordConverter.ResolveCanvasCamera(_mapContent);
         if (_pinService == null)
             _pinService = FindObjectOfType<PinService>();
     }
 
     public void OnPointerClick(PointerEventData e)
     {
-        if (Time.unscaledTime - PinController.LastDragEndedUnscaled < 0.05f) 
+        if (Time.unscaledTime - PinController.LastDragEndedUnscaled < _check)
             return;
 
-        EventSystem es = EventSystem.current;
-        if (es == null)
+        EventSystem eventSystem = EventSystem.current;
+        if (eventSystem == null)
             return;
 
         List<RaycastResult> results = new List<RaycastResult>(8);
-        es.RaycastAll(new PointerEventData(es){ position = e.position }, results);
+        eventSystem.RaycastAll(new PointerEventData(eventSystem) { position = e.position }, results);
         if (results.Count == 0 || results[0].gameObject != gameObject)
             return;
 
-        Camera cam = RectCoordConverter.ResolveCanvasCamera(_mapContent);
-        if (!RectCoordConverter.ScreenToLocal(_mapContent, e.position, cam, out Vector2 local)) 
+        if (!RectCoordConverter.ScreenToLocal(_mapContent, e.position, _camera, out Vector2 local))
             return;
 
-        Image img = _mapContent.GetComponent<Image>();
-        Rect vis = RectCoordConverter.GetVisibleContentRect(_mapContent, img);
-        Vector2 uv = RectCoordConverter.LocalToUV(local, vis);
+        Image image = _mapContent.GetComponent<Image>();
+        Rect visible = RectCoordConverter.GetVisibleContentRect(_mapContent, image);
+        Vector2 uv = RectCoordConverter.LocalToUV(local, visible);
 
         if (_pinService != null)
             _pinService.CreateAt(uv);
-
         else
             SpawnPin(new PinModel(null, uv));
     }
 
     public GameObject SpawnPin(PinModel model)
     {
-        GameObject go = Instantiate(_pinPrefab, _pinsParent);
-        RectTransform rt = go.GetComponent<RectTransform>();
+        GameObject go = Instantiate(_pinPrefab, _mapContent);
+        RectTransform transform = (RectTransform)go.transform;
         PinView view = go.GetComponent<PinView>() ?? go.AddComponent<PinView>();
-        PinController ctrl = go.GetComponent<PinController>() ?? go.AddComponent<PinController>();
-        ctrl.Initialize(_mapContent, view, model, _movementSettings);
-        Image img = _mapContent.GetComponent<Image>();
-        Rect vis = RectCoordConverter.GetVisibleContentRect(_mapContent, img);
-        rt.anchoredPosition = RectCoordConverter.UVToLocal(model.NormalizedOnMap, vis);
+        PinController controller = go.GetComponent<PinController>() ?? go.AddComponent<PinController>();
+        controller.Initialize(_mapContent, view, model, _settings);
+        Image image = _mapContent.GetComponent<Image>();
+        Rect visible = RectCoordConverter.GetVisibleContentRect(_mapContent, image);
+        transform.anchoredPosition = RectCoordConverter.UVToLocal(model.NormalizedOnMap, visible);
         return go;
     }
 }

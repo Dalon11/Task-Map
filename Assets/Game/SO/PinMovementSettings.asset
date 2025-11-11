@@ -12,13 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3413c822a431b3c44908afba360489ff, type: 3}
   m_Name: PinMovementSettings
   m_EditorClassIdentifier: 
-  clampInsideMap: 1
-  clampPaddingPx: 0
-  snapToGrid: 0
-  gridSizePx: 16
-  pressScale: 1.08
-  pressDuration: 0.12
-  pressEase: 6
-  dragStartPunch: 0.06
-  dragStartDuration: 0.1
-  dragStartEase: 9
+  _longPressSeconds: 0.7
+  _pressScale: 1.5
+  _pressDuration: 0.7
+  _pressEase: 6

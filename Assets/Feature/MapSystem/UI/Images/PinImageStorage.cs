@@ -13,7 +13,7 @@ public static class PinImageStorage
         string ext = Path.GetExtension(absPath);
         string name = System.Guid.NewGuid().ToString("N") + ext;
         string dest = Path.Combine(dir, name);
-        File.Copy(absPath, dest, overwrite:false);
+        File.Copy(absPath, dest, overwrite: false);
         return Path.Combine("pins", "images", name).Replace("\\", "/");
     }
     public static string ToAbsolute(string rel)

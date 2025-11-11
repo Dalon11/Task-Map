@@ -1248,18 +1248,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f84fcd74cc947d749b5755649a4a379b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cg: {fileID: 8717618511537984038}
-  _rt: {fileID: 8717618511537984089}
+  _canvasGroup: {fileID: 8717618511537984038}
+  _transform: {fileID: 8717618511537984089}
   _titleText: {fileID: 8717618511911715903}
   _descText: {fileID: 8717618512094572625}
   _previewImage: {fileID: 8717618511711663151}
   _titleInput: {fileID: 8717618511466324038}
   _descInput: {fileID: 8717618511220869139}
-  _editBtn: {fileID: 8717618511101895700}
-  _saveBtn: {fileID: 8717618512940245243}
-  _cancelBtn: {fileID: 8717618511320843440}
-  _closeBtn: {fileID: 8717618511593828344}
-  _deleteBtn: {fileID: 8717618510810023926}
+  _editButton: {fileID: 8717618511101895700}
+  _saveButton: {fileID: 8717618512940245243}
+  _cancelButton: {fileID: 8717618511320843440}
+  _closeButton: {fileID: 8717618511593828344}
+  _deleteButton: {fileID: 8717618510810023926}
   _pinService: {fileID: 0}
   _imagePicker: {fileID: 0}
   _slideDuration: 0.25

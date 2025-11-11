@@ -5,35 +5,35 @@ using UnityEngine.UI;
 
 [RequireComponent(typeof(RectTransform))]
 [RequireComponent(typeof(CanvasGroup))]
-public sealed class PinPreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class PinPreviewPanel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Refs")]
-    [SerializeField] private CanvasGroup _cg;
-    [SerializeField] private RectTransform _rt;
+    [SerializeField] private CanvasGroup _canvasGroup;
+    [SerializeField] private RectTransform _transform;
     [SerializeField] private TMP_Text _title;
-    [SerializeField] private TMP_Text _snippet;
     [SerializeField] private Image _thumbnail;
     [SerializeField] private Button _openButton;
 
     [Header("UI")]
     [SerializeField] private Vector2 _offset = new Vector2(16f, -16f);
 
-    private PinPreviewService _svc;
+    private PinPreviewService _service;
     private PinModel _model;
 
-    public void BindService(PinPreviewService svc) => _svc = svc;
+    public void BindService(PinPreviewService service) => _service = service;
 
     private void Awake()
     {
-        if (_rt == null) _rt = GetComponent<RectTransform>();
-        if (_cg == null) _cg = GetComponent<CanvasGroup>() ?? gameObject.AddComponent<CanvasGroup>();
+        if (_transform == null)
+            _transform = (RectTransform)transform;
 
-        // скрыто по умолчанию
-        _cg.alpha = 0f;
-        _cg.interactable = false;
-        _cg.blocksRaycasts = false;
+        if (_canvasGroup == null)
+            _canvasGroup = GetComponent<CanvasGroup>();
 
-        // кнопка "Детали"
+        _canvasGroup.alpha = 0f;
+        _canvasGroup.interactable = false;
+        _canvasGroup.blocksRaycasts = false;
+
         if (_openButton != null)
         {
             _openButton.onClick.RemoveAllListeners();
@@ -42,7 +42,7 @@ public sealed class PinPreviewPanel : MonoBehaviour, IPointerEnterHandler, IPoin
                 if (_model != null)
                     PinDetailsService.Instance?.Open(_model);
 
-                _svc?.HideImmediate();
+                _service?.HideImmediate();
             });
         }
     }
@@ -50,12 +50,8 @@ public sealed class PinPreviewPanel : MonoBehaviour, IPointerEnterHandler, IPoin
     public void SetData(PinModel model, string title, string snippet, Sprite thumb)
     {
         _model = model;
-
         if (_title != null)
             _title.text = string.IsNullOrEmpty(title) ? "Pin" : title;
-
-        if (_snippet != null)
-            _snippet.text = snippet ?? string.Empty;
 
         if (_thumbnail != null)
         {
@@ -66,38 +62,33 @@ public sealed class PinPreviewPanel : MonoBehaviour, IPointerEnterHandler, IPoin
 
     public void ShowImmediateAtScreen(Vector2 screenPos, Canvas rootCanvas)
     {
-        // родитель — root canvas
-        if (_rt.parent != rootCanvas.transform)
-            _rt.SetParent(rootCanvas.transform, worldPositionStays: false);
+        if (_transform.parent != rootCanvas.transform)
+            _transform.SetParent(rootCanvas.transform, worldPositionStays: false);
 
-        // центр, чтобы позиция была стабильной
-        _rt.anchorMin = new Vector2(0.5f, 0.5f);
-        _rt.anchorMax = new Vector2(0.5f, 0.5f);
-        _rt.pivot = new Vector2(0.5f, 0.5f);
-        _rt.localScale = Vector3.one;
-        _rt.localRotation = Quaternion.identity;
-        _rt.SetAsLastSibling();
-        var canvasRt = (RectTransform)rootCanvas.transform;
-        // Overlay → camera = null
+        _transform.anchorMin = new Vector2(0.5f, 0.5f);
+        _transform.anchorMax = new Vector2(0.5f, 0.5f);
+        _transform.pivot = new Vector2(0.5f, 0.5f);
+        _transform.localScale = Vector3.one;
+        _transform.localRotation = Quaternion.identity;
+        _transform.SetAsLastSibling();
+        RectTransform canvasRt = (RectTransform)rootCanvas.transform;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRt, screenPos, null, out var uiPos);
-        _rt.anchoredPosition = ClampToCanvas(uiPos + _offset, canvasRt);
-        // показываем сразу, без твина
-        _cg.alpha = 1f;
-        _cg.interactable = true;
-        _cg.blocksRaycasts = true;
+        _transform.anchoredPosition = ClampToCanvas(uiPos + _offset, canvasRt);
+        _canvasGroup.alpha = 1f;
+        _canvasGroup.interactable = true;
+        _canvasGroup.blocksRaycasts = true;
     }
 
     public void HideImmediate()
     {
-        _cg.alpha = 0f;
-        _cg.interactable = false;
-        _cg.blocksRaycasts = false;
+        _canvasGroup.alpha = 0f;
+        _canvasGroup.interactable = false;
+        _canvasGroup.blocksRaycasts = false;
     }
 
-    // удерживаем ховер, пока курсор над панелью
-    public void OnPointerEnter(PointerEventData _) => _svc?.SetOverPanel(true);
+    public void OnPointerEnter(PointerEventData e) => _service?.SetOverPanel(true);
 
-    public void OnPointerExit(PointerEventData _) => _svc?.SetOverPanel(false);
+    public void OnPointerExit(PointerEventData e) => _service?.SetOverPanel(false);
 
     private static Vector2 ClampToCanvas(Vector2 pos, RectTransform canvasRt)
     {

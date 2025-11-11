@@ -1,17 +1,8 @@
-using UnityEngine;
-using UnityEngine.UI;
+﻿using UnityEngine;
 
-public sealed class QuitAppButton : MonoBehaviour
+public class QuitAppButton : BaseButton
 {
-    [SerializeField] private Button _button;
-
-    private void Awake()
-    {
-        if (_button == null) _button = GetComponent<Button>();
-        if (_button != null) _button.onClick.AddListener(Quit);
-    }
-
-    private void Quit()
+    protected override void OnClick()
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;

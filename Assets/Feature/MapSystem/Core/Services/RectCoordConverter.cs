@@ -3,20 +3,21 @@ using UnityEngine.UI;
 
 public static class RectCoordConverter
 {
-    public static bool ScreenToLocal(RectTransform rect, Vector2 screen, Camera cam, out Vector2 local)
-    {
-        return RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screen, cam, out local);
-    }
+    public static bool ScreenToLocal(RectTransform rect, Vector2 screen, Camera camera, out Vector2 local) =>
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(rect, screen, camera, out local);
 
-    public static Camera ResolveCanvasCamera(Transform t)
+    public static Camera ResolveCanvasCamera(Transform transform)
     {
-        Canvas canvas = t.GetComponentInParent<Canvas>();
+        Canvas canvas = transform.GetComponentInParent<Canvas>();
         if (canvas == null)
             return null;
+
         if (canvas.renderMode == RenderMode.ScreenSpaceCamera)
             return canvas.worldCamera;
+
         if (canvas.renderMode == RenderMode.WorldSpace)       
             return canvas.worldCamera;
+
         return null;
     }
 

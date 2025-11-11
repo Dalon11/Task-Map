@@ -1,24 +1,28 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
+using UnityEngine;
 
-public sealed class PinPreviewService : MonoBehaviour
+public class PinPreviewService : MonoBehaviour
 {
     public static PinPreviewService Instance { get; private set; }
 
     [SerializeField] private Canvas _rootCanvas;
     [SerializeField] private PinPreviewPanel _panelPrefab;
-    [SerializeField] private float _hideGraceSeconds = 0.15f; // 150 мс
+    [SerializeField] private float _hideGraceSeconds = 0.15f;
 
     private PinPreviewPanel _panel;
     private bool _visible;
-    private bool _overPin, _overPanel;
+    private bool _overPin;
+    private bool _overPanel;
     private Coroutine _hideCo;
 
     private void Awake()
     {
         Instance = this;
-        if (_rootCanvas == null) _rootCanvas = FindObjectOfType<Canvas>();
-        _panel = _panelPrefab != null ? Instantiate(_panelPrefab, _rootCanvas.transform) : null;
+        if (_rootCanvas == null)
+            _rootCanvas = FindObjectOfType<Canvas>();
+
+        if (_panelPrefab != null)
+            _panel = Instantiate(_panelPrefab, _rootCanvas.transform);
 
         if (_panel != null)
         {
@@ -31,22 +35,24 @@ public sealed class PinPreviewService : MonoBehaviour
 
     public void Show(PinModel model, Vector2 screenPos)
     {
-        if (_panel == null || _rootCanvas == null || model == null) return;
-        if (_visible) return;             // не перезапускать
+        if (_panel == null || _rootCanvas == null || model == null)
+            return;
+
+        if (_visible)
+            return;
 
         if (Input.GetMouseButton(0) || PinController.IsAnyDragging)
-            return; // ← гейт
+            return;
 
-        CancelHide();                       // отменить отложенное скрытие
-        _panel.SetData(model, model.Title, model.Description,
-            SpriteLoader.LoadFromRelative(model.ImageRelativePath));
+        CancelHide();
+        _panel.SetData(model, model.Title, model.Description, SpriteLoader.LoadFromRelative(model.ImageRelativePath));
         _panel.ShowImmediateAtScreen(screenPos, _rootCanvas);
         _visible = true;
     }
 
     public void HideImmediate()
     {
-        if (!_visible) 
+        if (!_visible)
             return;
 
         _panel?.HideImmediate();
@@ -70,7 +76,7 @@ public sealed class PinPreviewService : MonoBehaviour
     private void ScheduleTryHide()
     {
         if (_overPin || _overPanel)
-        { 
+        {
             CancelHide();
             return;
         }
@@ -84,9 +90,8 @@ public sealed class PinPreviewService : MonoBehaviour
         float t0 = Time.unscaledTime;
         while (Time.unscaledTime - t0 < _hideGraceSeconds)
         {
-            // если обратно навелись — отменяем
-            if (_overPin || _overPanel) 
-            { 
+            if (_overPin || _overPanel)
+            {
                 _hideCo = null;
                 yield break;
             }
@@ -105,6 +110,5 @@ public sealed class PinPreviewService : MonoBehaviour
             StopCoroutine(_hideCo);
             _hideCo = null;
         }
-
     }
 }
